@@ -23,7 +23,7 @@ const HEADER_ALIASES = {
   ticketPriceLeisure: ["bilettpris fritidsreiser", "ticket nw"],
   departuresPerDirection: [
     "antall avganger per retning og dag",
-    "antall avganger per retning",
+    "antall avganger per retning og dag",
     "serv"
   ],
   interchanges: ["antall togbytter", "interch", "interchange"],
