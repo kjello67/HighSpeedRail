@@ -6,7 +6,7 @@ const DEFAULT_FIELDS = [
   ["travelTime", "Reisetid"],
   ["ticketPriceBusiness", "Billettpris Forretningsreiser"],
   ["ticketPriceLeisure", "Bilettpris fritidsreiser"],
-  ["departuresPerDirection", "Antall avganger per rerning"],
+  ["departuresPerDirection", "Antall avganger per retning og dag"],
   ["interchanges", "Antall togbytter"],
   ["distance", "Avstand"],
   ["comment", "Kommentar"]
@@ -22,7 +22,7 @@ const HEADER_ALIASES = {
   ],
   ticketPriceLeisure: ["bilettpris fritidsreiser", "ticket nw"],
   departuresPerDirection: [
-    "antall avganger per rerning",
+    "antall avganger per retning og dag",
     "antall avganger per retning",
     "serv"
   ],
