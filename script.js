@@ -1,4 +1,4 @@
-import { drawMap } from "./map.js";
+import { drawMap, nextSelection, onStationClick } from "./map.js";
 import { buildNetwork, findRoute } from "./route.js";
 
 const DEFAULT_FIELDS = [
@@ -52,6 +52,8 @@ const els = {
   table: document.getElementById("resultTable"),
   tbody: document.querySelector("#resultTable tbody"),
   map: document.getElementById("map"),
+  mapHint: document.getElementById("mapHint"),
+  resetTrip: document.getElementById("resetTrip"),
   mapStations: document.getElementById("mapStations")
 };
 
@@ -67,7 +69,15 @@ async function init() {
   els.to.addEventListener("change", onSelectionChanged);
   resetSelectors();
   // The map is laid out in pixels, so it must be redrawn when its width changes.
-  new ResizeObserver(() => drawMap(els.map, network, currentRoute)).observe(els.map);
+  new ResizeObserver(redrawMap).observe(els.map);
+  onStationClick(els.map, (station) => {
+    selectStations(nextSelection({ from: els.from.value, to: els.to.value }, station));
+  });
+  els.resetTrip.addEventListener("click", () => {
+    selectStations({ from: "", to: "" });
+    // The button is now hidden, so move keyboard focus to where a new trip starts.
+    els.from.focus({ preventScroll: true });
+  });
 
   setStatus("Laster vedlagt CSV...");
 
@@ -263,6 +273,13 @@ function fillSelect(selectEl, options, placeholder) {
   });
 }
 
+// Goes through the drop-downs, so that they always show what the map shows.
+function selectStations({ from, to }) {
+  els.from.value = from;
+  els.to.value = to;
+  onSelectionChanged();
+}
+
 function onSelectionChanged() {
   const from = els.from.value;
   const to = els.to.value;
@@ -310,7 +327,8 @@ function showRow(row) {
 
 function showRoute(route) {
   currentRoute = route;
-  drawMap(els.map, network, route);
+  redrawMap();
+  updateMapHint();
   els.map.setAttribute(
     "aria-label",
     route ? `Kart over ruten ${route[0]} - ${route[route.length - 1]}` : "Kart over stasjonene"
@@ -318,6 +336,26 @@ function showRoute(route) {
   // The map leaves out labels that do not fit, so the stations are also listed.
   els.mapStations.textContent = route ? `Stasjoner langs ruten: ${route.join(" – ")}` : "";
   els.mapStations.classList.toggle("hidden", !route);
+}
+
+function redrawMap() {
+  drawMap(els.map, network, currentRoute, [els.from.value, els.to.value].filter(Boolean));
+}
+
+function updateMapHint() {
+  const from = els.from.value;
+  const to = els.to.value;
+
+  if (from && to) {
+    els.mapHint.textContent = "Klikk på en stasjon for å starte en ny rute derfra.";
+  } else if (from) {
+    els.mapHint.textContent = `Fra ${from}. Klikk på stasjonen du vil reise til.`;
+  } else if (to) {
+    els.mapHint.textContent = `Til ${to}. Klikk på stasjonen du vil reise fra.`;
+  } else {
+    els.mapHint.textContent = "Klikk på stasjonen du vil reise fra, eller bruk listene øverst.";
+  }
+  els.resetTrip.classList.toggle("hidden", !from && !to);
 }
 
 function formatDisplayValue(key, value) {

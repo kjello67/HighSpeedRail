@@ -29,18 +29,22 @@
     </section>
 
     <section class="card">
+      <h2>Kart</h2>
+      <div class="map-controls">
+        <p id="mapHint" class="status"></p>
+        <button id="resetTrip" type="button" class="hidden">Nullstill valg</button>
+      </div>
+      <svg id="map" class="map" role="img" aria-label="Kart over stasjonene"></svg>
+      <p id="mapStations" class="map-stations hidden"></p>
+      <p class="map-note">Kartet er forenklet, med rette linjer mellom omtrentlige stasjonsplasseringer. Det viser ikke den faktiske traseen. Kystlinje: Natural Earth. Stedsnavn: Kartverket.</p>
+    </section>
+
+    <section class="card">
       <h2>Rutedetaljer</h2>
       <p id="status" class="status">Laster vedlagt CSV...</p>
       <table id="resultTable" class="hidden">
         <tbody></tbody>
       </table>
-    </section>
-
-    <section class="card">
-      <h2>Kart</h2>
-      <svg id="map" class="map" role="img" aria-label="Kart over stasjonene"></svg>
-      <p id="mapStations" class="map-stations hidden"></p>
-      <p class="map-note">Kartet er forenklet, med rette linjer mellom omtrentlige stasjonsplasseringer. Det viser ikke den faktiske traseen. Kystlinje: Natural Earth. Stedsnavn: Kartverket.</p>
     </section>
   </main>
 

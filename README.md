@@ -12,6 +12,7 @@ Appen viser deretter alle andre verdier fra den matchende CSV-raden.
 - Laster automatisk vedlagt `data/HsrTimeDist.csv`
 - Håndterer semikolonseparert CSV med siterte verdier
 - Viser et forenklet kart over valgt rute. Rutene utledes av avstandene i CSV-filen
+- Stasjoner kan velges ved å klikke på kartet
 
 ## Filer
 

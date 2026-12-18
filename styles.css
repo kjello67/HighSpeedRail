@@ -148,6 +148,36 @@ td {
   font-weight: 500;
 }
 
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 40px;
+  margin-bottom: 8px;
+}
+
+.map-controls .status {
+  margin: 0;
+}
+
+.map-controls button {
+  border: 1px solid #768692;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.map-controls button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .map {
   display: block;
   width: 100%;
@@ -194,6 +224,12 @@ td {
   stroke-width: 4;
 }
 
+.map-hover-ring {
+  fill: none;
+  stroke: #1f4b6b;
+  stroke-width: 2;
+}
+
 /* The light outline keeps labels readable on top of lines and coast. */
 .map-label {
   font-size: 0.8rem;
@@ -219,7 +255,8 @@ td {
   font-size: 0.85rem;
 }
 
-.hidden {
+.hidden,
+.map-controls .hidden {
   display: none;
 }
 

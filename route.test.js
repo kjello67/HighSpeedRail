@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { nextSelection } from "./map.js";
 import { STATIONS } from "./map-data.js";
 import { buildNetwork, findRoute } from "./route.js";
 
@@ -56,4 +57,16 @@ test("uses the given distance, not the shortest path, where the network loops", 
 test("returns null when no path matches the distance", () => {
   expect(findRoute(network, "Bergen", "Oslo S", 10)).toBeNull();
   expect(findRoute(network, "Bergen", "Ukjent", 10)).toBeNull();
+});
+
+test("map clicks choose from, then to, then start over", () => {
+  const none = { from: "", to: "" };
+  const first = nextSelection(none, "Bergen");
+  expect(first).toEqual({ from: "Bergen", to: "" });
+  const both = nextSelection(first, "Odda");
+  expect(both).toEqual({ from: "Bergen", to: "Odda" });
+  expect(nextSelection(both, "Skien")).toEqual({ from: "Skien", to: "" });
+  expect(nextSelection(first, "Bergen")).toEqual(none);
+  // Only "to" was chosen in the drop-down.
+  expect(nextSelection({ from: "", to: "Odda" }, "Bergen")).toEqual(both);
 });
