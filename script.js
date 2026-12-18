@@ -1,3 +1,6 @@
+import { drawMap } from "./map.js";
+import { buildNetwork, findRoute } from "./route.js";
+
 const DEFAULT_FIELDS = [
   ["fromStationNumber", "Fra stasjonsnummer"],
   ["fromStationName", "Fra stasjon"],
@@ -47,11 +50,15 @@ const els = {
   to: document.getElementById("toStation"),
   status: document.getElementById("status"),
   table: document.getElementById("resultTable"),
-  tbody: document.querySelector("#resultTable tbody")
+  tbody: document.querySelector("#resultTable tbody"),
+  map: document.getElementById("map"),
+  mapStations: document.getElementById("mapStations")
 };
 
 let rows = [];
 let activeFields = DEFAULT_FIELDS;
+let network = new Map();
+let currentRoute = null;
 
 init();
 
@@ -59,6 +66,8 @@ async function init() {
   els.from.addEventListener("change", onSelectionChanged);
   els.to.addEventListener("change", onSelectionChanged);
   resetSelectors();
+  // The map is laid out in pixels, so it must be redrawn when its width changes.
+  new ResizeObserver(() => drawMap(els.map, network, currentRoute)).observe(els.map);
 
   setStatus("Laster vedlagt CSV...");
 
@@ -88,6 +97,13 @@ function hydrateFromCsvText(text, sourceName) {
     setStatus(`Fant ingen brukbare rader i ${sourceName}.`);
     return;
   }
+
+  network = buildNetwork(
+    rows
+      .map((row) => [row.fromStationName, row.toStationName, parseCsvNumber(row.distance)])
+      .filter(([, , km]) => km !== null)
+  );
+  showRoute(null);
 
   const stations = getUniqueStations(rows);
   fillSelect(els.from, stations, "Velg fra stasjon");
@@ -287,6 +303,21 @@ function showRow(row) {
   });
 
   els.table.classList.remove("hidden");
+  showRoute(
+    findRoute(network, row.fromStationName, row.toStationName, parseCsvNumber(row.distance))
+  );
+}
+
+function showRoute(route) {
+  currentRoute = route;
+  drawMap(els.map, network, route);
+  els.map.setAttribute(
+    "aria-label",
+    route ? `Kart over ruten ${route[0]} - ${route[route.length - 1]}` : "Kart over stasjonene"
+  );
+  // The map leaves out labels that do not fit, so the stations are also listed.
+  els.mapStations.textContent = route ? `Stasjoner langs ruten: ${route.join(" – ")}` : "";
+  els.mapStations.classList.toggle("hidden", !route);
 }
 
 function formatDisplayValue(key, value) {
@@ -390,6 +421,7 @@ function addResultRow(label, value) {
 function clearTable() {
   els.table.classList.add("hidden");
   els.tbody.innerHTML = "";
+  showRoute(null);
 }
 
 function resetSelectors() {
