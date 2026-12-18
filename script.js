@@ -432,6 +432,9 @@ function formatCurrencyNok(rawValue) {
 // day's departures: some trains run direct, others require one change.
 function formatInterchanges(rawValue) {
   const value = parseCsvNumber(rawValue);
+  if (value === 0) {
+    return "Direkte";
+  }
   if (value > 0 && value < 1) {
     return "Direkte eller 1 bytte, avhengig av avgang";
   }
