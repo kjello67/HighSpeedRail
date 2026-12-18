@@ -11,24 +11,39 @@ Appen viser deretter alle andre verdier fra den matchende CSV-raden.
 - Fungerer helt i nettleseren (ingen backend)
 - Laster automatisk vedlagt `data/HsrTimeDist.csv`
 - Håndterer semikolonseparert CSV med siterte verdier
+- Viser et forenklet kart over valgt rute. Rutene utledes av avstandene i CSV-filen
 
 ## Filer
 
 - `index.html`
 - `styles.css`
 - `script.js`
+- `route.js` (finner stasjonene langs en rute)
+- `map.js` og `map-data.js` (tegner kartet, stasjonskoordinater og kystlinje)
+- `package.json` (bygg og test med Bun)
 - `data/HsrTimeDist.csv`
 - `.github/workflows/pages.yml`
 
 ## Lokal kjøring
 
-Du kan åpne `index.html` direkte i en nettleser.
-
-Eller kjør en enkel statisk server:
+Appen må kjøres fra en statisk server, fordi nettlesere ikke lar sider åpnet direkte fra disk laste moduler og CSV-filen:
 
 ```powershell
-npx --yes serve .
+bunx serve .
 ```
+
+## Bygg og test
+
+Krever [Bun](https://bun.sh/). Prosjektet har ingen avhengigheter å installere.
+
+```powershell
+bun run build
+bun test
+```
+
+`bun run build` legger en minifisert versjon i `dist/`, som kan publiseres på en hvilken som helst statisk webserver.
+
+Nye stasjoner i CSV-filen må også få koordinater i `map-data.js`. `bun test` sier fra hvis noen mangler.
 
 ## Publiser som frittstående GitHub-repositorium
 
