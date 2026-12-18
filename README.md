@@ -30,21 +30,36 @@ Appen viser deretter alle andre verdier fra den matchende CSV-raden.
 Appen må kjøres fra en statisk server, fordi nettlesere ikke lar sider åpnet direkte fra disk laste moduler og CSV-filen:
 
 ```powershell
+npx --yes serve .
+```
+
+Eller med [Bun](https://bun.sh/):
+
+```powershell
 bunx serve .
 ```
 
 ## Bygg og test
 
-Krever [Bun](https://bun.sh/). Prosjektet har ingen avhengigheter å installere.
+Bygg er valgfritt, siden kildefilene kan publiseres som de er. Prosjektet har ingen avhengigheter å installere.
+
+Med Bun:
 
 ```powershell
 bun run build
 bun test
 ```
 
-`bun run build` legger en minifisert versjon i `dist/`, som kan publiseres på en hvilken som helst statisk webserver.
+Uten Bun installert, via npx (henter Bun midlertidig og lar pakken kjøre installasjonsskriptet sitt):
 
-Nye stasjoner i CSV-filen må også få koordinater i `map-data.js`. `bun test` sier fra hvis noen mangler.
+```powershell
+npx --yes --allow-scripts=bun bun run build
+npx --yes --allow-scripts=bun bun test
+```
+
+Bygget legger en minifisert versjon i `dist/`, som kan publiseres på en hvilken som helst statisk webserver.
+
+Nye stasjoner i CSV-filen må også få koordinater i `map-data.js`. Testene sier fra hvis noen mangler.
 
 ## Publiser som frittstående GitHub-repositorium
 
