@@ -6,3 +6,7 @@
 .DS_Store
 Thumbs.db
 
+
+# Build output
+dist/
+node_modules/
