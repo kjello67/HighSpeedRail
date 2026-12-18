@@ -368,6 +368,9 @@ function formatDisplayValue(key, value) {
   if (key === "distance") {
     return formatDistanceKm(value);
   }
+  if (key === "interchanges") {
+    return formatInterchanges(value);
+  }
   return value || "-";
 }
 
@@ -423,6 +426,16 @@ function formatCurrencyNok(rawValue) {
   }).format(value);
 
   return `${formatted} kr`;
+}
+
+// The CSV has fractions such as 0,5 and 0,75, read here as an average over the
+// day's departures: some trains run direct, others require one change.
+function formatInterchanges(rawValue) {
+  const value = parseCsvNumber(rawValue);
+  if (value > 0 && value < 1) {
+    return "Direkte eller 1 bytte, avhengig av avgang";
+  }
+  return rawValue || "-";
 }
 
 function formatDistanceKm(rawValue) {
